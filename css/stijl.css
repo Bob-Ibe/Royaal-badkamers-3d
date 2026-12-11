@@ -1,0 +1,77 @@
+:root { --bg: #14110e; --vlak: #1d1915; --lijn: #3a322a; --tekst: #f1ebe2; --zacht: #b3a797; --koper: #c98a5b; --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--tekst); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+#app { display: grid; grid-template-columns: minmax(0, 1fr) 390px; height: 100vh; height: 100dvh; }
+#stage { position: relative; min-width: 0; min-height: 0; overflow: hidden; background: #0c0a08; }
+#c { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; }
+#c:active { cursor: grabbing; }
+#kop { position: absolute; left: 24px; top: 20px; display: flex; flex-direction: column; gap: 2px; pointer-events: none; }
+#kop strong { font-family: var(--serif); font-weight: 500; font-size: 24px; letter-spacing: 0.01em; }
+#kop span { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--koper); }
+#tip { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); margin: 0; padding: 8px 14px; border-radius: 99px; background: rgba(20, 17, 14, 0.7); border: 1px solid var(--lijn); font-size: 12px; color: var(--zacht); pointer-events: none; transition: opacity 0.5s; white-space: nowrap; }
+.aangeraakt #tip { opacity: 0; }
+
+#paneel { background: var(--vlak); border-left: 1px solid var(--lijn); overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 26px 24px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 22px; }
+.intro h1 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.1; margin: 0 0 8px; }
+.intro p { margin: 0; color: var(--zacht); font-size: 14px; line-height: 1.5; }
+#keuzes { display: flex; flex-direction: column; gap: 20px; }
+.sectie h2 { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--zacht); }
+.rij { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.rij.tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.tab { min-height: 46px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--lijn); background: transparent; font-size: 14px; line-height: 1.2; text-align: center; transition: border-color 0.2s, background 0.2s; }
+.tab.aan { border-color: var(--koper); background: rgba(201, 138, 91, 0.14); }
+.staal { display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 6px 6px 8px; border-radius: 10px; border: 1px solid var(--lijn); background: transparent; font-size: 12px; line-height: 1.25; text-align: center; transition: border-color 0.2s, background 0.2s; }
+.staal i { display: block; height: 54px; border-radius: 6px; background-size: cover; background-position: center; }
+.staal.rond i { width: 44px; height: 44px; border-radius: 50%; margin: 4px auto 2px; box-shadow: inset 0 -6px 10px rgba(0, 0, 0, 0.25); }
+.staal.geen i { background: repeating-linear-gradient(135deg, #2a241e 0 6px, #1d1915 6px 12px); }
+.staal.aan { border-color: var(--koper); background: rgba(201, 138, 91, 0.14); }
+@media (hover: hover) { .tab:hover, .staal:hover { border-color: #6b5a49; } .tab.aan:hover, .staal.aan:hover { border-color: var(--koper); } }
+
+.slot { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--lijn); display: flex; flex-direction: column; gap: 10px; }
+#opbouw { min-height: 46px; border-radius: 10px; border: 1px solid var(--lijn); background: transparent; font-size: 14px; }
+.klein { margin: 6px 0 0; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--zacht); }
+#samenvatting { margin: 0; font-size: 14px; line-height: 1.5; }
+.cta { display: block; min-height: 50px; padding: 15px 16px; border-radius: 10px; background: var(--koper); color: #1a120b; font-weight: 600; font-size: 15px; text-align: center; text-decoration: none; }
+.voet { text-align: center; letter-spacing: 0.08em; text-transform: none; font-size: 12px; }
+.voet a { color: var(--zacht); text-decoration: none; }
+.concept { margin-top: 0; opacity: 0.7; }
+#film { display: none; }
+
+/* telefoon en smalle tablet: model boven, keuzes eronder in een eigen scrollvlak */
+@media (max-width: 860px) {
+  #app { grid-template-columns: minmax(0, 1fr); grid-template-rows: 46vh minmax(0, 1fr); grid-template-rows: 46dvh minmax(0, 1fr); }
+  #paneel { border-left: 0; border-top: 1px solid var(--lijn); padding: 18px 16px calc(20px + env(safe-area-inset-bottom)); gap: 18px; }
+  #kop { left: 16px; top: calc(12px + env(safe-area-inset-top)); }
+  #kop strong { font-size: 19px; }
+  #kop span { font-size: 10px; }
+  #tip { bottom: 10px; font-size: 11px; padding: 6px 12px; }
+  .intro h1 { font-size: 23px; }
+  .rij { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); }
+  .staal i { height: 46px; }
+}
+@media (max-width: 860px) and (orientation: landscape) and (max-height: 520px) {
+  #app { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: minmax(0, 1fr); }
+  #paneel { border-top: 0; border-left: 1px solid var(--lijn); }
+}
+
+/* filmstand: alleen het model en de teksten van de reel, 1080 bij 1920 */
+body.film #app { display: block; }
+body.film #paneel, body.film #kop, body.film #tip { display: none; }
+body.film #stage { position: fixed; inset: 0; }
+body.film #film { display: block; position: absolute; inset: 0; pointer-events: none; font-family: var(--serif); color: #fff; }
+#film .regel { position: absolute; left: 80px; right: 80px; top: 270px; text-align: center; font-size: 92px; line-height: 1.06; font-weight: 500; text-shadow: 0 4px 30px rgba(0, 0, 0, 0.6); }
+#film .kap { position: absolute; left: 0; right: 0; top: 0; height: 620px; background: linear-gradient(#0c0a08 0, rgba(12, 10, 8, 0.78) 45%, rgba(12, 10, 8, 0) 100%); }
+#film .label { position: absolute; left: 0; right: 0; top: 1590px; text-align: center; }
+#film .label span { display: inline-block; padding: 16px 34px; border-radius: 99px; background: rgba(15, 12, 10, 0.62); border: 1.5px solid rgba(255, 255, 255, 0.28); font-family: var(--sans); font-size: 36px; letter-spacing: 0.12em; text-transform: uppercase; }
+#film .eind { position: absolute; inset: 0; background: rgba(10, 8, 6, 0.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+#film .eind b { font-weight: 500; font-size: 104px; line-height: 1; text-align: center; padding: 0 60px; }
+#film .eind u { text-decoration: none; width: 120px; height: 3px; background: var(--koper); }
+#film .eind em { font-style: normal; font-family: var(--sans); font-size: 38px; letter-spacing: 0.14em; color: #e9dccb; }
+#film .zwart { position: absolute; inset: 0; background: #000; }
+
+/* Telefoon: grotere knoppen voor de duim */
+@media (pointer: coarse) { .tab, #opbouw { min-height: 48px; } .staal { min-height: 44px; } }

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14110e">
+<title>Royaal Badkamers | 3D-configurator</title>
+<meta name="description" content="Stel je badkamer samen in 3D: kies de ruimte, de steen, de kranen en de verlichting.">
+<link rel="stylesheet" href="css/stijl.css?v=1">
+</head>
+<body>
+<main id="app">
+  <div id="stage">
+    <canvas id="c" aria-label="3D-model van de badkamer"></canvas>
+    <header id="kop"><strong data-bedrijf>Royaal Badkamers</strong><span>3D-configurator</span></header>
+    <p id="tip">Sleep om rond te kijken</p>
+    <div id="film"></div>
+  </div>
+  <aside id="paneel">
+    <div class="intro">
+      <h1>Stel je badkamer samen</h1>
+      <p>Kies een ruimte en wissel de steen, de kranen en de verlichting. Je ziet het meteen in 3D.</p>
+    </div>
+    <div id="keuzes"></div>
+    <div class="slot">
+      <button type="button" id="opbouw">Bekijk de opbouw</button>
+      <p class="klein">Jouw keuze</p>
+      <p id="samenvatting"></p>
+      <a class="cta" data-site-link href="https://royaalbadkamers.nl" target="_blank" rel="noopener">Bespreek dit ontwerp</a>
+      <p class="klein voet"><a data-site href="https://royaalbadkamers.nl" target="_blank" rel="noopener">royaalbadkamers.nl</a></p>
+      <p class="klein voet concept">Concept in 3D door IBE MOTION</p>
+    </div>
+  </aside>
+</main>
+<script src="js/three.min.js"></script>
+<script src="js/marmer.js?v=1"></script>
+<script src="js/instellingen.js?v=1"></script>
+<script src="js/model.js?v=1"></script>
+<script src="js/app.js?v=1"></script>
+<script src="js/film.js?v=1"></script>
+</body>
+</html>
