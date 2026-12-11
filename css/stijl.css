@@ -75,3 +75,10 @@ body.film #film { display: block; position: absolute; inset: 0; pointer-events: 
 
 /* Telefoon: grotere knoppen voor de duim */
 @media (pointer: coarse) { .tab, #opbouw { min-height: 48px; } .staal { min-height: 44px; } }
+@media (max-width: 480px) {
+  #kop strong { font-size: 17px; }
+  #kop span { font-size: 9px; letter-spacing: 0.2em; }
+  #tip { bottom: 8px; }
+  .sectie h2 { margin-bottom: 8px; }
+  #samenvatting { font-size: 15px; }
+}

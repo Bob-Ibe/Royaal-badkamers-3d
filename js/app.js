@@ -92,7 +92,8 @@
   const cam = { az: -0.38, el: 0.08, zoom: 1, basis: 4, doel: new THREE.Vector3(), vrij: false };
   function pas() {
     const r = nu(), a = camera.aspect, tn = Math.tan((camera.fov * Math.PI) / 360);
-    cam.basis = Math.max((r.h * 0.56) / tn, (r.b * 0.6) / (tn * a)) + r.d / 2; cam.doel.set(0, r.h * 0.48, 0); cam.zoom = 1;
+    const laag = !B.filmMode && stage.clientHeight < 480; // telefoon: ruimte vrijhouden voor de naam boven het model
+    cam.basis = (Math.max((r.h * 0.56) / tn, (r.b * 0.6) / (tn * a)) + r.d / 2) * (laag ? 1.13 : 1); cam.doel.set(0, r.h * (laag ? 0.56 : 0.48), 0); cam.zoom = 1;
   }
   function plaats() {
     const d = cam.basis * cam.zoom, ce = Math.cos(cam.el);
@@ -167,6 +168,6 @@
   document.title = B.BEDRIJF.naam + ' | 3D-configurator';
   if (!B.filmMode) bouwPaneel();
   maat(); toepassen(); toon(); pas(); plaats();
-  if (!B.filmMode) { sync(); requestAnimationFrame(lus); }
+  if (!B.filmMode) { sync(); requestAnimationFrame(lus); setTimeout(() => document.body.classList.add('aangeraakt'), 6000); }
   B.klaar = true;
 })();
